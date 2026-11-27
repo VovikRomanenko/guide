@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "tagline": "una guía escrita para ti",
+    "description": "Di lo que quieres aprender, responde unas preguntas rápidas y recibe una guía ilustrada para tu situación exacta."
+  },
+  "common": {
+    "language": "Idioma",
+    "back": "Atrás"
+  },
+  "home": {
+    "title": "¿Qué quieres aprender?",
+    "subtitle": "Dilo con tus propias palabras. Te haré un par de preguntas rápidas y luego escribiré una guía para tu situación exacta.",
+    "inputLabel": "¿Qué quieres aprender?",
+    "placeholder": "p. ej. cambiar una rueda pinchada de mi coche",
+    "submit": "Continuar →",
+    "try": "Prueba:",
+    "examples": {
+      "tire": "cambiar una rueda",
+      "mortgage": "entender cómo funciona una hipoteca",
+      "sourdough": "hornear mi primer pan de masa madre"
+    },
+    "recent": "Tus guías",
+    "unfinished": "sin terminar"
+  },
+  "ask": {
+    "loading": "Pensando qué preguntarte…",
+    "loadingHint": "Unos toques rápidos y la guía será para ti.",
+    "skip": "Omitir",
+    "other": "Otra cosa…",
+    "otherPlaceholder": "Escribe tu respuesta",
+    "otherSubmit": "OK",
+    "continue": "Continuar",
+    "pickAll": "Elige todo lo que corresponda",
+    "error": "No se pudieron cargar las preguntas.",
+    "retry": "Reintentar",
+    "step": "{current} de {total}"
+  },
+  "guide": {
+    "writing": "Escribiendo tu guía…",
+    "error": "La guía se detuvo a medias.",
+    "errorHint": "Lo que llegó está arriba.",
+    "retry": "Reintentar",
+    "notFound": "Esta guía ya no está aquí.",
+    "notFoundHint": "En este dispositivo solo se guardan las últimas {limit} guías.",
+    "newGuide": "Escribir una nueva",
+    "readingTime": "{minutes} min de lectura",
+    "writtenForYou": "Escrita para ti",
+    "translating": "Traduciendo tu guía…",
+    "translate": {
+      "title": "¿Traducir la guía?",
+      "text": "Escribiré la versión en {language}: unos 15 segundos. Las imágenes se mantienen y ambas versiones se guardan en este dispositivo.",
+      "confirm": "Traducir",
+      "cancel": "Cancelar"
+    }
+  }
+}

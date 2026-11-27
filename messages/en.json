@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "tagline": "a guide written for you",
+    "description": "Say what you want to learn, answer a few quick questions, get an illustrated guide for your exact situation."
+  },
+  "common": {
+    "language": "Language",
+    "back": "Back"
+  },
+  "home": {
+    "title": "What do you want to learn?",
+    "subtitle": "Say it in your own words. I'll ask a couple of quick questions, then write a guide for your exact situation.",
+    "inputLabel": "What do you want to learn?",
+    "placeholder": "e.g. replace a flat tire on my car",
+    "submit": "Continue →",
+    "try": "Try:",
+    "examples": {
+      "tire": "replace a tire",
+      "mortgage": "understand how a mortgage works",
+      "sourdough": "bake my first sourdough"
+    },
+    "recent": "Your guides",
+    "unfinished": "not finished"
+  },
+  "ask": {
+    "loading": "Figuring out what to ask…",
+    "loadingHint": "A few quick taps make the guide fit you.",
+    "skip": "Skip",
+    "other": "Something else…",
+    "otherPlaceholder": "Type your answer",
+    "otherSubmit": "OK",
+    "continue": "Continue",
+    "pickAll": "Pick all that apply",
+    "error": "Couldn't load the questions.",
+    "retry": "Try again",
+    "step": "{current} of {total}"
+  },
+  "guide": {
+    "writing": "Writing your guide…",
+    "error": "The guide stopped halfway.",
+    "errorHint": "What arrived so far is above.",
+    "retry": "Try again",
+    "notFound": "This guide isn’t here anymore.",
+    "notFoundHint": "Only the last {limit} guides are kept on this device.",
+    "newGuide": "Write a new one",
+    "readingTime": "{minutes} min read",
+    "writtenForYou": "Written for you",
+    "translating": "Translating your guide…",
+    "translate": {
+      "title": "Translate the guide?",
+      "text": "I'll write the {language} version — about 15 seconds. The pictures stay, and both versions are saved on this device.",
+      "confirm": "Translate",
+      "cancel": "Cancel"
+    }
+  }
+}

@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/* ---------- Tokens ---------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --paper: #fbf7f0;
+  --card: #ffffff;
+  --ink: #1f1b16;
+  --muted: #6b6257;
+  --line: #e8dfd2;
+  --accent: #c2410c;
+  --accent-soft: #fbe6d8;
+  --danger: #b91c1c;
+  --danger-soft: #fde8e8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #17140f;
+    --card: #211d17;
+    --ink: #f1ebe2;
+    --muted: #a99f92;
+    --line: #342e26;
+    --accent: #f08a4b;
+    --accent-soft: #3a2618;
+    --danger: #f87171;
+    --danger-soft: #3b1717;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-literata);
 }
+
+/* ---------- Base ---------- */
+html { -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection { background: var(--accent-soft); }
+
+/* Tailwind v4 resets buttons to the default cursor — bring the hand back everywhere. */
+button:not(:disabled),
+[role="button"],
+select,
+label:has(> select) {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--line) 25%, var(--paper) 50%, var(--line) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+.pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
