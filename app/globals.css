@@ -74,3 +74,9 @@ button:disabled {
 }
 
 .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+
+
+body {
+  background: red !important;
+}
