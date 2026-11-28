@@ -19,3 +19,5 @@ export const selectFollowUpStatus = (s: GuideStore) => s.followUp?.status;
 export const selectFollowUpBlockCount = (s: GuideStore) => s.followUp?.blocks.length ?? 0;
 export const selectFollowUpBlock = (index: number) => (s: GuideStore) => s.followUp?.blocks[index];
 export const selectImageFailed =(blockId: string) => (s: GuideStore) => s.imageErrors[blockId] === true;
+/** The guide is being written but the model hasn't sent anything yet. */
+export const selectWaitingForFirstChunk = (s: GuideStore) => s.status === "streaming" && s.job === "write" && s.article === null;

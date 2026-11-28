@@ -141,6 +141,46 @@ describe("showLocale", () => {
   });
 });
 
+describe("follow-up translation", () => {
+  const original = { question: "Stuck nut?", locale: "en" as const, blocks: [prose("Use a longer bar.")] };
+  const uk = { question: "Гайка застрягла?", blocks: [prose("Візьміть довший важіль.")] };
+
+  it("a finished translation brings the follow-up into the new language", () => {
+    const { state, actions } = setup();
+    actions.loaded(record({ articles: { en: article("Tire") }, followUp: original }));
+    actions.translate("uk");
+    actions.streamDone(article("Колесо"), uk);
+
+    expect(state().followUp).toMatchObject({ ...uk, locale: "uk", status: "done" });
+    expect(state().record?.followUp).toEqual({ ...original, translations: { uk } });
+  });
+
+  it("switching languages switches the follow-up; a language without its translation shows the original", () => {
+    const { state, actions } = setup();
+    actions.loaded(
+      record({
+        locale: "uk",
+        articles: { en: article("Tire"), uk: article("Колесо"), de: article("Reifen") },
+        followUp: { ...original, translations: { uk } },
+      }),
+    );
+    expect(state().followUp).toMatchObject({ ...uk, locale: "uk" });
+
+    actions.showLocale("en");
+    expect(state().followUp).toMatchObject({ question: "Stuck nut?", locale: "en" });
+    actions.showLocale("de");
+    expect(state().followUp).toMatchObject({ question: "Stuck nut?", locale: "en" });
+  });
+
+  it("a follow-up still streaming is left alone", () => {
+    const { state, actions } = setup();
+    actions.loaded(record({ articles: { en: article("Tire"), uk: article("Колесо") } }));
+    actions.ask("Stuck nut?");
+    actions.showLocale("uk");
+    expect(state().followUp).toMatchObject({ question: "Stuck nut?", locale: "en", status: "streaming" });
+  });
+});
+
 describe("feedbackGiven", () => {
   it("stores the rating on the record", () => {
     const { state, actions } = setup();

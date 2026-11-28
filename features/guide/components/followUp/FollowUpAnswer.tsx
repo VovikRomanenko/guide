@@ -16,7 +16,7 @@ import { OffTopicCard } from "./OffTopicCard";
 export function FollowUpAnswer() {
   const t = useTranslations("followUp");
   const question = useGuide(selectFollowUpQuestion);
-  // Written in the language it was asked in — it stays so when the guide is translated.
+  // The language it is shown in: its translation, or the original one when it has none.
   const locale = useGuide(selectFollowUpLocale);
   const count = useGuide(selectFollowUpBlockCount);
   const offTopic = useGuide(selectFollowUpStatus) === "offTopic";

@@ -1,4 +1,4 @@
-import type { Article, BlockType } from "./schemas";
+import type { Article, BlockType, TranslatedFollowUp } from "./schemas";
 import type { Locale } from "@/i18n/config";
 
 export type DeepPartial<T> = T extends (infer U)[]
@@ -30,4 +30,6 @@ export type FollowUpRequest = ArticleRequest & {
 export type TranslateRequest = {
   article: Article;
   locale: Locale;
+  /** The answered follow-up question, translated in the same request. */
+  followUp?: TranslatedFollowUp;
 };

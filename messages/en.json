@@ -47,6 +47,13 @@
       "text": "I'll write the {language} version — about 15 seconds. The pictures stay, and both versions are saved on this device.",
       "confirm": "Translate",
       "cancel": "Cancel"
+    },
+    "preparing": {
+      "title": "Your guide is on its way",
+      "hint": "Gathering what matters most and explaining it step by step.",
+      "situation": "Taking your situation into account",
+      "steps": "Writing step-by-step instructions",
+      "almost": "Almost there."
     }
   },
   "feedback": {

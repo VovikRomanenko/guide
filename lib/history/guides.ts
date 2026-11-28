@@ -1,4 +1,4 @@
-import type { Article, Feedback } from "@/lib/schemas";
+import type { Article, Feedback, TranslatedFollowUp } from "@/lib/schemas";
 import type { Locale } from "@/i18n/config";
 import { db } from "./db";
 import type { FollowUp, GuideRecord } from "./types";
@@ -48,6 +48,13 @@ export async function saveFeedback(id: string, feedback: Feedback) {
 
 export async function saveFollowUp(id: string, followUp: FollowUp) {
   await update(id, (g) => ({ ...g, followUp }));
+}
+
+/** The follow-up translated together with the guide. */
+export async function saveFollowUpTranslation(id: string, locale: Locale, translation: TranslatedFollowUp) {
+  await update(id, (g) =>
+    g.followUp ? { ...g, followUp: { ...g.followUp, translations: { ...g.followUp.translations, [locale]: translation } } } : g,
+  );
 }
 
 /** Before a rewrite: pictures belong to the old blocks. */

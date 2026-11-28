@@ -47,6 +47,13 @@
       "text": "Ich schreibe die Version auf {language} – etwa 15 Sekunden. Die Bilder bleiben, und beide Versionen werden auf diesem Gerät gespeichert.",
       "confirm": "Übersetzen",
       "cancel": "Abbrechen"
+    },
+    "preparing": {
+      "title": "Dein Guide entsteht gerade",
+      "hint": "Ich sammle das Wichtigste und erkläre alles Schritt für Schritt.",
+      "situation": "Berücksichtige deine Situation",
+      "steps": "Schreibe Schritt-für-Schritt-Anleitungen",
+      "almost": "Gleich ist es fertig."
     }
   },
   "feedback": {

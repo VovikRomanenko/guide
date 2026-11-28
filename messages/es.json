@@ -47,6 +47,13 @@
       "text": "Escribiré la versión en {language}: unos 15 segundos. Las imágenes se mantienen y ambas versiones se guardan en este dispositivo.",
       "confirm": "Traducir",
       "cancel": "Cancelar"
+    },
+    "preparing": {
+      "title": "Tu guía ya está en marcha",
+      "hint": "Reúno lo más importante y lo explico paso a paso.",
+      "situation": "Teniendo en cuenta tu situación",
+      "steps": "Escribiendo instrucciones paso a paso",
+      "almost": "Un poco más y estará listo."
     }
   },
   "feedback": {

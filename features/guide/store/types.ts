@@ -1,4 +1,4 @@
-import type { Article, Feedback, PartialArticle } from "@/lib/schemas";
+import type { Article, Feedback, PartialArticle, TranslatedFollowUp } from "@/lib/schemas";
 import type { FollowUp, GuideRecord } from "@/lib/history/types";
 import type { Locale } from "@/i18n/config";
 
@@ -11,8 +11,8 @@ export type StreamJob = "write" | "translate";
 export type PartialBlock = NonNullable<PartialArticle["blocks"]>[number];
 
 /** The one question under the guide. Lives apart from the article: its own stream and status. */
-export type FollowUpState = Omit<FollowUp, "blocks"> & {
-  /** Grows while streaming; complete once status is "done". */
+export type FollowUpState = Omit<FollowUp, "blocks" | "translations"> & {
+  /** Grows while streaming; complete once status is "done". In the language on screen when it is translated. */
   blocks: PartialBlock[];
   /** "offTopic": the question needs its own guide — nothing is answered or saved. */
   status: "streaming" | "done" | "error" | "offTopic";
@@ -45,7 +45,8 @@ export type GuideActions = {
   /** A stream (re)starts: whatever partial article is on screen belongs to an older one. */
   streamStarted: () => void;
   streamUpdate: (article: PartialArticle) => void;
-  streamDone: (article: Article) => void;
+  /** A translation brings the follow-up's translation too, when one was asked. */
+  streamDone: (article: Article, followUp?: TranslatedFollowUp) => void;
   streamFailed: () => void;
   retry: () => void;
   /** Shows a language that is already saved. */

@@ -1,13 +1,15 @@
-import type { Article, Block, BlockType, Feedback } from "@/lib/schemas";
+import type { Article, Block, BlockType, Feedback, TranslatedFollowUp } from "@/lib/schemas";
 import type { Answer } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 
 /** The one question asked under the finished guide, with its answer. */
 export type FollowUp = {
   question: string;
-  /** Written in the language that was on screen; not translated when the guide is. */
+  /** Written in the language that was on screen. */
   locale: Locale;
   blocks: Block[];
+  /** Translated together with the guide. A language saved before the question was asked has none → the original is shown. */
+  translations?: Partial<Record<Locale, TranslatedFollowUp>>;
 };
 
 export type GuideRecord = {

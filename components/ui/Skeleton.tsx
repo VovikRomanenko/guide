@@ -1,5 +1,7 @@
+/** rounded-lg unless the caller sets its own radius — two rounded-* classes would fight over it. */
 export function Skeleton({ className = "" }: { className?: string }) {
-  return <div aria-hidden className={`shimmer rounded-lg ${className}`} />;
+  const radius = /(^|\s)rounded-/.test(className) ? "" : "rounded-lg";
+  return <div aria-hidden className={`shimmer ${radius} ${className}`} />;
 }
 
 /** A few lines of fake text. */
