@@ -11,4 +11,5 @@ export const selectReadingMinutes = (s: GuideStore) => s.article?.readingMinutes
 export const selectPersonalization = (s: GuideStore) => s.article?.personalization;
 export const selectSafety = (s: GuideStore) => s.article?.safety;
 export const selectImage = (blockId: string) => (s: GuideStore) => s.images[blockId];
-export const selectImageFailed = (blockId: string) => (s: GuideStore) => s.imageErrors[blockId] === true;
+export const selectFeedback = (s: GuideStore) => s.record?.feedback;
+export const selectImageFailed =(blockId: string) => (s: GuideStore) => s.imageErrors[blockId] === true;

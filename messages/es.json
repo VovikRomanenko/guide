@@ -52,5 +52,17 @@
       "confirm": "Traducir",
       "cancel": "Cancelar"
     }
+  },
+  "feedback": {
+    "button": "Dejar una opinión",
+    "given": "Gracias por tu opinión",
+    "title": "¿Qué te pareció esta guía?",
+    "ratingLabel": "Valoración",
+    "star": "{count, plural, one {# estrella} other {# estrellas}}",
+    "commentLabel": "¿Qué no te gustó?",
+    "commentPlaceholder": "Opcional — unas pocas palabras ya ayudan",
+    "send": "Enviar",
+    "thanksTitle": "¡Gracias por tu opinión!",
+    "thanksText": "Nos ayuda mucho a mejorar las guías."
   }
 }

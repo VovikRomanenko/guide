@@ -52,5 +52,17 @@
       "confirm": "Translate",
       "cancel": "Cancel"
     }
+  },
+  "feedback": {
+    "button": "Leave feedback",
+    "given": "Thanks for your feedback",
+    "title": "How was this guide?",
+    "ratingLabel": "Rating",
+    "star": "{count, plural, one {# star} other {# stars}}",
+    "commentLabel": "What didn’t you like?",
+    "commentPlaceholder": "Optional — even a few words help",
+    "send": "Send",
+    "thanksTitle": "Thanks for your feedback!",
+    "thanksText": "It really helps us make the guides better."
   }
 }

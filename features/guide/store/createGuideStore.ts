@@ -69,6 +69,7 @@ export const createGuideStore = () =>
         }),
       imageReady: (blockId, src) => set((s) => ({ images: { ...s.images, [blockId]: src } })),
       imageFailed: (blockId) => set((s) => ({ imageErrors: { ...s.imageErrors, [blockId]: true } })),
+      feedbackGiven: (feedback) => set((s) => (s.record ? { record: { ...s.record, feedback } } : {})),
     },
   }));
 

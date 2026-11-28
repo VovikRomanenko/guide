@@ -1,4 +1,4 @@
-import type { Article, PartialArticle } from "@/lib/schemas";
+import type { Article, Feedback, PartialArticle } from "@/lib/schemas";
 import type { GuideRecord } from "@/lib/history/types";
 import type { Locale } from "@/i18n/config";
 
@@ -40,6 +40,7 @@ export type GuideActions = {
   translate: (locale: Locale) => void;
   imageReady: (blockId: string, src: string) => void;
   imageFailed: (blockId: string) => void;
+  feedbackGiven: (feedback: Feedback) => void;
 };
 
 export type GuideStore = GuideState & { actions: GuideActions };

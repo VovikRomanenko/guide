@@ -52,5 +52,17 @@
       "confirm": "Übersetzen",
       "cancel": "Abbrechen"
     }
+  },
+  "feedback": {
+    "button": "Feedback geben",
+    "given": "Danke für dein Feedback",
+    "title": "Wie fandest du diese Anleitung?",
+    "ratingLabel": "Bewertung",
+    "star": "{count, plural, one {# Stern} other {# Sterne}}",
+    "commentLabel": "Was hat dir nicht gefallen?",
+    "commentPlaceholder": "Optional – schon ein paar Worte helfen",
+    "send": "Senden",
+    "thanksTitle": "Danke für dein Feedback!",
+    "thanksText": "Es hilft uns sehr, die Anleitungen besser zu machen."
   }
 }

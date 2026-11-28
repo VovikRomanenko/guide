@@ -140,3 +140,12 @@ describe("showLocale", () => {
     expect(state().locale).toBe("en");
   });
 });
+
+describe("feedbackGiven", () => {
+  it("stores the rating on the record", () => {
+    const { state, actions } = setup();
+    actions.loaded(record({ articles: { en: article("Tire") } }));
+    actions.feedbackGiven({ rating: 2, comment: "Too long" });
+    expect(state().record?.feedback).toEqual({ rating: 2, comment: "Too long" });
+  });
+});

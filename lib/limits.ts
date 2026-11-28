@@ -8,3 +8,6 @@ export const MAX_REQUEST_LENGTH = 500;
 
 /** A free-text answer ("Something else…") to a clarifying question. */
 export const MAX_ANSWER_LENGTH = 200;
+
+/** "What didn't you like?" under a low rating. */
+export const MAX_FEEDBACK_LENGTH = 1000;

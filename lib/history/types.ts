@@ -1,4 +1,4 @@
-import type { Article, BlockType } from "@/lib/schemas";
+import type { Article, BlockType, Feedback } from "@/lib/schemas";
 import type { Answer } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
 
@@ -14,5 +14,7 @@ export type GuideRecord = {
   articles: Partial<Record<Locale, Article>>;
   /** Generated illustrations, by block id ("b3"). */
   images: Record<string, string>;
+  /** One per guide, whatever language it was read in. Absent until given. */
+  feedback?: Feedback;
   createdAt: number;
 };

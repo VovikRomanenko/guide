@@ -1,4 +1,4 @@
-import type { Article } from "@/lib/schemas";
+import type { Article, Feedback } from "@/lib/schemas";
 import type { Locale } from "@/i18n/config";
 import { db } from "./db";
 import type { GuideRecord } from "./types";
@@ -40,6 +40,10 @@ export async function saveLocale(id: string, locale: Locale) {
 
 export async function saveImage(id: string, blockId: string, src: string) {
   await update(id, (g) => ({ ...g, images: { ...g.images, [blockId]: src } }));
+}
+
+export async function saveFeedback(id: string, feedback: Feedback) {
+  await update(id, (g) => ({ ...g, feedback }));
 }
 
 /** Before a rewrite: pictures belong to the old blocks. */
