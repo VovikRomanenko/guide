@@ -31,9 +31,9 @@
     "otherSubmit": "OK",
     "continue": "Weiter",
     "pickAll": "Wähle alles Zutreffende",
-    "error": "Die Fragen konnten nicht geladen werden.",
-    "retry": "Erneut versuchen",
-    "step": "{current} von {total}"
+    "step": "{current} von {total}",
+    "saveError": "Die Anleitung konnte auf diesem Gerät nicht gespeichert werden.",
+    "retry": "Erneut versuchen"
   },
   "guide": {
     "writing": "Deine Anleitung wird geschrieben…",

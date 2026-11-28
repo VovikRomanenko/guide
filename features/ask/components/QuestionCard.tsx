@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useIsPresent } from "motion/react";
 import type { Question } from "@/lib/schemas";
 import { Button } from "@/components/ui/Button";
 import { OptionButton } from "./OptionButton";
@@ -10,7 +11,7 @@ import { OtherInput } from "./OtherInput";
 const SEP = ", ";
 
 /** Splits a previous answer back into picked options + free text. */
-function restore(q: Question, previous?: string) {
+export function restore(q: Question, previous?: string) {
   const parts = previous ? previous.split(SEP) : [];
   return {
     picked: parts.filter((p) => q.options.includes(p)),
@@ -30,13 +31,24 @@ export function QuestionCard({
   onSkip: () => void;
 }) {
   const t = useTranslations("ask");
-  const init = restore(question, previous);
+  // Only the starting state comes from the previous answer — computed once per card.
+  const [init] = useState(() => restore(question, previous));
   const [picked, setPicked] = useState<string[]>(init.picked);
+  const advance = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  // Single choice: show the selection for a beat, then move on.
+  // The card stays mounted during its exit animation (Back, Skip), so a pending
+  // "move on" is cancelled as soon as it starts leaving — not only on unmount.
+  const isPresent = useIsPresent();
+  useEffect(() => {
+    if (!isPresent) clearTimeout(advance.current);
+    return () => clearTimeout(advance.current);
+  }, [isPresent]);
+
+  // Single choice: show the selection for a beat, then move on. A second tap restarts the beat.
   const pickOne = (option: string) => {
     setPicked([option]);
-    setTimeout(() => onAnswer(option), 180);
+    clearTimeout(advance.current);
+    advance.current = setTimeout(() => onAnswer(option), 180);
   };
 
   const toggle = (option: string) =>

@@ -1,7 +1,12 @@
 import type { BlockProps } from "./types";
 
-/** TEMP: shown for block types that don't have a real component yet. */
+/**
+ * Fallback for a block type without a component in the registry.
+ * In development it shows the raw block to make the gap obvious; in production readers see nothing.
+ */
 export function PlaceholderBlock({ block }: BlockProps) {
+  if (process.env.NODE_ENV === "production") return null;
+
   return (
     <div className="rounded-2xl border border-dashed border-line p-4">
       <p className="mb-2 font-mono text-xs uppercase tracking-wide text-accent">{block.type}</p>

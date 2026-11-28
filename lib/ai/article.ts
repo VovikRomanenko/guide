@@ -8,8 +8,11 @@ import { mockArticle } from "./mock/articles";
 import { streamJsonSlowly } from "./mock/stream";
 import { ARTICLE_SYSTEM, articlePrompt } from "./prompts/article";
 
-/** The article as a stream of JSON text — consumed by useObject on the client. */
-export function streamArticle(req: ArticleRequest): ReadableStream {
+/**
+ * The article as a stream of JSON text — consumed by useObject on the client.
+ * `signal`: the client went away → stop the model instead of paying for text nobody reads.
+ */
+export function streamArticle(req: ArticleRequest, signal?: AbortSignal): ReadableStream {
   if (isMock("article")) return streamJsonSlowly(mockArticle(req));
 
   const result = streamText({
@@ -17,6 +20,7 @@ export function streamArticle(req: ArticleRequest): ReadableStream {
     system: ARTICLE_SYSTEM,
     prompt: articlePrompt(req),
     output: Output.object({ schema: articleSchemaFor(req.blocks) }),
+    abortSignal: signal,
   });
   return toTextStream({ stream: result.stream });
 }

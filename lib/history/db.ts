@@ -14,5 +14,10 @@ export function db() {
       d.createObjectStore("guides", { keyPath: "id" }).createIndex("createdAt", "createdAt");
     },
   });
+  // A failed open (private mode, quota, blocked) must not stick for the whole session: the next call tries again.
+  // The caller still gets the rejection from the promise returned below.
+  dbPromise.catch(() => {
+    dbPromise = null;
+  });
   return dbPromise;
 }

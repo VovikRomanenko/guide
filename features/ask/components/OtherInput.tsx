@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
+import { MAX_ANSWER_LENGTH } from "@/lib/limits";
 
 /** "Something else…" link that turns into a free-text field. */
 export function OtherInput({ initial = "", onSubmit }: { initial?: string; onSubmit: (text: string) => void }) {
@@ -27,7 +28,7 @@ export function OtherInput({ initial = "", onSubmit }: { initial?: string; onSub
       <input
         autoFocus
         value={text}
-        maxLength={200}
+        maxLength={MAX_ANSWER_LENGTH}
         enterKeyHint="done"
         onChange={(e) => setText(e.target.value)}
         placeholder={t("otherPlaceholder")}

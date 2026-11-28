@@ -21,10 +21,22 @@ export const createGuideStore = () =>
     actions: {
       loaded: (record) => {
         const article = record.articles[record.locale];
-        set({ record, locale: record.locale, images: record.images, article: article ?? null, status: article ? "done" : "streaming" });
+        // No article yet → any saved pictures belong to an abandoned, half-written one (the person left
+        // mid-stream). The new article has different blocks at the same ids, so they are not shown.
+        if (!article) return set({ record, locale: record.locale, images: {}, article: null, status: "streaming" });
+        set({ record, locale: record.locale, images: record.images, article, status: "done" });
       },
       notFound: () => set({ status: "notFound" }),
-      streamUpdate: (article) => set({ article }),
+      streamStarted: () => set({ article: null }),
+      // useObject re-parses the whole stream on every chunk → every block is a new object.
+      // Blocks before the last one are finished, so keep their old references: BlockFrame selectors
+      // then return the same value and finished blocks don't re-render while the stream continues.
+      streamUpdate: (next) =>
+        set((s) => {
+          const prev = s.article?.blocks ?? [];
+          const blocks = next.blocks?.map((b, i) => (i < prev.length - 1 ? (prev[i] ?? b) : b));
+          return { article: blocks ? { ...next, blocks } : next };
+        }),
       // The finished language joins the record, so switching back to it needs no request.
       streamDone: (article) =>
         set((s) => ({

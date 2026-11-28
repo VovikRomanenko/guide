@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AnimatePresence } from "motion/react";
 import type { Locale } from "@/i18n/config";
@@ -12,6 +12,7 @@ export function LocalePicker({ current, onPick, busy = false }: { current: Local
   const t = useTranslations("common");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const menuId = useId();
 
   const close = useCallback(() => setOpen(false), []);
   useDismiss(ref, open, close);
@@ -26,8 +27,8 @@ export function LocalePicker({ current, onPick, busy = false }: { current: Local
       <button
         type="button"
         aria-label={t("language")}
-        aria-haspopup="listbox"
         aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
         disabled={busy}
         onClick={() => setOpen((o) => !o)}
         className={`flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium transition-colors hover:bg-line/50 ${open ? "bg-line/50" : ""} ${busy ? "opacity-50" : ""}`}
@@ -36,7 +37,7 @@ export function LocalePicker({ current, onPick, busy = false }: { current: Local
         <span aria-hidden className={`text-[10px] text-muted transition-transform ${open ? "rotate-180" : ""}`}>▼</span>
       </button>
 
-      <AnimatePresence>{open && <LocaleMenu current={current} onPick={pick} />}</AnimatePresence>
+      <AnimatePresence>{open && <LocaleMenu id={menuId} current={current} onPick={pick} />}</AnimatePresence>
     </div>
   );
 }

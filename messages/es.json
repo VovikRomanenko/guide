@@ -31,9 +31,9 @@
     "otherSubmit": "OK",
     "continue": "Continuar",
     "pickAll": "Elige todo lo que corresponda",
-    "error": "No se pudieron cargar las preguntas.",
-    "retry": "Reintentar",
-    "step": "{current} de {total}"
+    "step": "{current} de {total}",
+    "saveError": "No se pudo guardar la guía en este dispositivo.",
+    "retry": "Reintentar"
   },
   "guide": {
     "writing": "Escribiendo tu guía…",

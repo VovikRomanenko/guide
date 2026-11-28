@@ -8,7 +8,9 @@ import type { BlockProps } from "../types";
  * Waiting → shimmer frame. Failed or over the cap → just the caption.
  */
 export function Image({ block, image }: BlockProps<"image">) {
-  const [loaded, setLoaded] = useState(false);
+  // Which src has loaded, not just "loaded": a new picture (after a retry) fades in again.
+  const [loadedSrc, setLoadedSrc] = useState<string>();
+  const loaded = image?.src !== undefined && loadedSrc === image.src;
 
   if (image?.failed) {
     return block.caption ? (
@@ -27,7 +29,7 @@ export function Image({ block, image }: BlockProps<"image">) {
           <img
             src={image.src}
             alt={block.alt ?? ""}
-            onLoad={() => setLoaded(true)}
+            onLoad={() => setLoadedSrc(image.src)}
             className={`size-full object-cover transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
           />
         )}

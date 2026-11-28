@@ -2,10 +2,11 @@ import { clearImages } from "@/lib/history/guides";
 import type { ArticleRequest } from "@/lib/types";
 import { useGuideStream, type StartStream } from "./useGuideStream";
 
-const start: StartStream = ({ record, attempt }) => {
+const start: StartStream = ({ record }) => {
   if (!record) return null;
-  // Retry rewrites the article: pictures saved for the old blocks no longer belong to them.
-  if (attempt > 0) void clearImages(record.id);
+  // Every write is a new article: pictures saved for older blocks (a retry, or a stream abandoned
+  // when the person left the page) no longer belong to them. A write only starts when there is no article.
+  void clearImages(record.id);
   return { request: record.request, answers: record.answers, blocks: record.blocks } satisfies ArticleRequest;
 };
 

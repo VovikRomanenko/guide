@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import { LOCALE_LABELS, type Locale } from "@/i18n/config";
 import { Button } from "@/components/ui/Button";
 
@@ -18,14 +18,14 @@ export function TranslateDialog({ locale, onConfirm, onCancel }: { locale: Local
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center">
-      <motion.div
+      <m.div
         className="absolute inset-0 bg-ink/40"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onCancel}
       />
-      <motion.div
+      <m.div
         role="dialog"
         aria-modal="true"
         aria-labelledby="translate-title"
@@ -47,7 +47,7 @@ export function TranslateDialog({ locale, onConfirm, onCancel }: { locale: Local
             {t("confirm")}
           </Button>
         </div>
-      </motion.div>
+      </m.div>
     </div>
   );
 }

@@ -1,4 +1,4 @@
-export type DiagramColors = { card: string; ink: string; muted: string; accent: string; line: string };
+import { COLORS as c } from "@/lib/theme";
 
 let counter = 0;
 
@@ -6,7 +6,7 @@ let counter = 0;
  * Mermaid source → SVG string. Mermaid (~600 KB) is imported on first use only.
  * `parse` first: an invalid diagram throws there, before mermaid touches the DOM.
  */
-export async function renderMermaid(source: string, c: DiagramColors): Promise<string> {
+export async function renderMermaid(source: string): Promise<string> {
   const { default: mermaid } = await import("mermaid");
 
   mermaid.initialize({

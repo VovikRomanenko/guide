@@ -1,0 +1,53 @@
+/** @vitest-environment jsdom */
+import { useState } from "react";
+import { describe, expect, it, vi } from "vitest";
+import { screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { renderUI } from "@/test/render";
+import { AskForm } from "./AskForm";
+
+function setup(initial = "") {
+  const onSubmit = vi.fn();
+  function Controlled() {
+    const [value, setValue] = useState(initial);
+    return <AskForm value={value} onChange={setValue} onSubmit={onSubmit} />;
+  }
+  renderUI(<Controlled />);
+  return { onSubmit, user: userEvent.setup(), input: screen.getByRole("textbox", { name: "What do you want to learn?" }) };
+}
+
+describe("AskForm", () => {
+  it("Enter sends the trimmed request", async () => {
+    const { onSubmit, user, input } = setup();
+    await user.type(input, "  change a tire  {Enter}");
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith("change a tire");
+  });
+
+  it("Shift+Enter adds a line instead of sending", async () => {
+    const { onSubmit, user, input } = setup();
+    await user.type(input, "line one{Shift>}{Enter}{/Shift}line two");
+    expect(onSubmit).not.toHaveBeenCalled();
+    expect(input).toHaveValue("line one\nline two");
+  });
+
+  it("needs at least 3 characters", async () => {
+    const { onSubmit, user, input } = setup();
+    const submit = screen.getByRole("button", { name: /Continue/ });
+    await user.type(input, "ab{Enter}");
+    expect(submit).toBeDisabled();
+    expect(onSubmit).not.toHaveBeenCalled();
+
+    await user.type(input, "c");
+    expect(submit).toBeEnabled();
+  });
+
+  it("shows the length only near the limit", () => {
+    setup("x".repeat(401));
+    expect(screen.getByText("401/500")).toBeInTheDocument();
+  });
+
+  it("no counter for a short request", () => {
+    setup("change a tire");
+    expect(screen.queryByText(/\/500/)).not.toBeInTheDocument();
+  });
+});

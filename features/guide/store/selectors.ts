@@ -1,11 +1,8 @@
-import type { Locale } from "@/i18n/config";
 import type { GuideStore } from "./types";
 
 export const selectStatus = (s: GuideStore) => s.status;
 export const selectRecord = (s: GuideStore) => s.record;
 export const selectLocale = (s: GuideStore) => s.locale;
-/** This language is saved — switching to it needs no request. */
-export const selectHasLocale = (locale: Locale) => (s: GuideStore) => s.record?.articles[locale] !== undefined;
 export const selectBlockCount = (s: GuideStore) => s.article?.blocks?.length ?? 0;
 export const selectBlock = (index: number) => (s: GuideStore) => s.article?.blocks?.[index];
 export const selectTitle = (s: GuideStore) => s.article?.title;

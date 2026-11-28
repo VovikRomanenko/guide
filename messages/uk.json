@@ -31,9 +31,9 @@
     "otherSubmit": "OK",
     "continue": "Далі",
     "pickAll": "Обери все, що підходить",
-    "error": "Не вдалося завантажити запитання.",
-    "retry": "Спробувати ще",
-    "step": "{current} з {total}"
+    "step": "{current} з {total}",
+    "saveError": "Не вдалося зберегти гайд на цьому пристрої.",
+    "retry": "Спробувати ще"
   },
   "guide": {
     "writing": "Пишу твій гайд…",

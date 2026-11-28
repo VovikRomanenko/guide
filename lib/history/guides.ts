@@ -11,8 +11,7 @@ type NewGuide = Pick<GuideRecord, "request" | "locale" | "answers" | "blocks">;
 export async function createGuide(guide: NewGuide): Promise<string> {
   const record: GuideRecord = { ...guide, id: crypto.randomUUID(), articles: {}, images: {}, createdAt: Date.now() };
   await (await db()).put("guides", record);
-  // TEMP: history limit is off while testing — every guide is kept. Decide before the final version.
-  // await prune();
+  await prune();
   return record.id;
 }
 
@@ -20,9 +19,11 @@ export async function getGuide(id: string) {
   return (await db()).get("guides", id);
 }
 
-/** Newest first. */
-export async function listRecent(limit?: number) {
-  // TEMP: was `limit = HISTORY_LIMIT` — shows everything while the limit is off.
+/**
+ * Newest first. Reads whole records (articles, images) — fine while prune() keeps at most
+ * HISTORY_LIMIT of them; with a bigger history the list would need its own lightweight store.
+ */
+export async function listRecent(limit = HISTORY_LIMIT) {
   const all = await (await db()).getAllFromIndex("guides", "createdAt");
   return all.reverse().slice(0, limit);
 }
@@ -54,7 +55,7 @@ async function update(id: string, change: (g: GuideRecord) => GuideRecord) {
   await tx.done;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars -- TEMP: unused while the limit is off
+/** Deletes the oldest guides beyond HISTORY_LIMIT. */
 async function prune() {
   const d = await db();
   const keys = await d.getAllKeysFromIndex("guides", "createdAt");

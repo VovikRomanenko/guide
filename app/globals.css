@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 /* ---------- Tokens ---------- */
+/* The only theme. lib/theme.ts mirrors the colors that charts and diagrams need as real values. */
 :root {
   --paper: #fbf7f0;
   --card: #ffffff;
@@ -12,21 +13,6 @@
   --danger: #b91c1c;
   --danger-soft: #fde8e8;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #17140f;
-    --card: #211d17;
-    --ink: #f1ebe2;
-    --muted: #a99f92;
-    --line: #342e26;
-    --accent: #f08a4b;
-    --accent-soft: #3a2618;
-    --danger: #f87171;
-    --danger-soft: #3b1717;
-  }
-}
-
 
 @theme inline {
   --color-paper: var(--paper);
@@ -74,9 +60,3 @@ button:disabled {
 }
 
 .pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
-
-
-
-body {
-  background: red !important;
-}

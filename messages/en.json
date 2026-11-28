@@ -31,9 +31,9 @@
     "otherSubmit": "OK",
     "continue": "Continue",
     "pickAll": "Pick all that apply",
-    "error": "Couldn't load the questions.",
-    "retry": "Try again",
-    "step": "{current} of {total}"
+    "step": "{current} of {total}",
+    "saveError": "Couldn't save the guide on this device.",
+    "retry": "Try again"
   },
   "guide": {
     "writing": "Writing your guide…",

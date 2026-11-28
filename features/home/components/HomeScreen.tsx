@@ -1,20 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/ui/Logo";
 import { LocaleSwitcher } from "@/components/ui/locale/LocaleSwitcher";
-import { AskForm } from "./AskForm";
-import { ExampleChips } from "./ExampleChips";
+import { AskBox } from "./AskBox";
 import { RecentGuides } from "./RecentGuides";
 
 export function HomeScreen() {
   const t = useTranslations("home");
-  const router = useRouter();
-  const [value, setValue] = useState("");
-
-  const start = (request: string) => router.push(`/ask?q=${encodeURIComponent(request)}`);
 
   return (
     <main className="mx-auto flex min-h-dvh max-w-[680px] flex-col px-4 pb-safe pt-[max(1rem,env(safe-area-inset-top))]">
@@ -29,8 +22,7 @@ export function HomeScreen() {
           <p className="text-muted">{t("subtitle")}</p>
         </div>
 
-        <AskForm value={value} onChange={setValue} onSubmit={start} />
-        <ExampleChips onPick={setValue} />
+        <AskBox />
       </section>
 
       <RecentGuides />

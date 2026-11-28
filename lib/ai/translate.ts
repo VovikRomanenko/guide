@@ -11,7 +11,7 @@ import { TRANSLATE_SYSTEM, translatePrompt } from "./prompts/translate";
  * The same article in another language, streamed like a new one.
  * Same blocks in the same order → the client reuses the pictures (they are keyed by block id).
  */
-export function streamTranslation(article: Article, locale: Locale): ReadableStream {
+export function streamTranslation(article: Article, locale: Locale, signal?: AbortSignal): ReadableStream {
   // Mock: no translation, just replay the article so the flow can be tried without keys.
   if (isMock("article")) return streamJsonSlowly(article);
 
@@ -23,6 +23,7 @@ export function streamTranslation(article: Article, locale: Locale): ReadableStr
     system: TRANSLATE_SYSTEM,
     prompt: translatePrompt(article, locale),
     output: Output.object({ schema: articleSchemaFor(plan) }),
+    abortSignal: signal,
   });
   return toTextStream({ stream: result.stream });
 }

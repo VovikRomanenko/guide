@@ -1,4 +1,4 @@
-import { HomeScreen } from "@/components/home/HomeScreen";
+import { HomeScreen } from "@/features/home/components/HomeScreen";
 
 export default function Page() {
   return <HomeScreen />;

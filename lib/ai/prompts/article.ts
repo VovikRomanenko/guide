@@ -16,6 +16,9 @@ not a generic web page and not a summary.
    - Use their answers in the text itself (their car, their tools, their budget, their level, their time) — numbers and examples built from them.
    - Leave out what doesn't apply to them; go deeper where their situation needs it.
    - "personalization": 2-4 short lines on what changed because of their answers.
+   - Their country decides currency, units (metric/imperial), laws, institutions and emergency numbers.
+     Take it from their answers or request; if unknown, assume the country most likely for the language
+     of the request, and where it matters say which country the guide assumes.
 
 3. Safety: if they are in danger right now → safety.level "stop" with immediate actions.
    "caution" for real but manageable risk (or money/health/legal topics), otherwise "none".

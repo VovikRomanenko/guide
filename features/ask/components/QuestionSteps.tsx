@@ -1,9 +1,10 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import type { Question } from "@/lib/schemas";
 import type { Answer } from "@/lib/types";
-import { useQuestionFlow } from "@/hooks/useQuestionFlow";
+import { useQuestionFlow } from "../hooks/useQuestionFlow";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { QuestionCard } from "./QuestionCard";
 import { StepProgress } from "./StepProgress";
@@ -26,7 +27,7 @@ export function QuestionSteps({ questions, onDone, onExit }: { questions: Questi
       </div>
 
       <AnimatePresence mode="wait" custom={flow.direction} initial={false}>
-        <motion.div
+        <m.div
           key={flow.index}
           custom={flow.direction}
           variants={slide}
@@ -37,7 +38,7 @@ export function QuestionSteps({ questions, onDone, onExit }: { questions: Questi
           className="pt-4"
         >
           <QuestionCard question={flow.question} previous={flow.previous} onAnswer={flow.answer} onSkip={flow.skip} />
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </>
   );

@@ -3,8 +3,7 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
-
-const MAX = 500;
+import { MAX_REQUEST_LENGTH as MAX } from "@/lib/limits";
 
 export function AskForm({
   value,

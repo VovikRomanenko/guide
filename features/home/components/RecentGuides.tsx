@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useRecentGuides } from "@/hooks/useRecentGuides";
+import { useRecentGuides } from "../hooks/useRecentGuides";
 import { RecentGuideItem } from "./RecentGuideItem";
 
 /** Guides saved on this device. Hidden until there is at least one. */

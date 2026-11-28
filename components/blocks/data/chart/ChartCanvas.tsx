@@ -2,17 +2,22 @@
 
 import { Area, Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { BlockOf } from "@/lib/schemas";
+import { useMemo } from "react";
+import { useLocale } from "next-intl";
+import { COLORS } from "@/lib/theme";
 import { toRows } from "./toRows";
-import { useThemeColors } from "./useThemeColors";
 
 type Props = Pick<BlockOf<"chart">, "kind" | "series" | "xLabel" | "yLabel">;
 
-const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 const AXIS = { fontSize: 12, fill: "currentColor" };
+/** Series colors, in order. */
+const colors = [COLORS.accent, COLORS.ink, COLORS.muted];
 
 /** The recharts part — loaded lazily, only in the browser. */
 export default function ChartCanvas({ kind, series, xLabel, yLabel }: Props) {
-  const colors = useThemeColors();
+  // The guide's language (ContentLocale), not the browser's: "1,5 тис." in a Ukrainian guide.
+  const locale = useLocale();
+  const compact = useMemo(() => new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }), [locale]);
   const rows = toRows(series);
 
   return (
@@ -22,7 +27,7 @@ export default function ChartCanvas({ kind, series, xLabel, yLabel }: Props) {
           <CartesianGrid vertical={false} stroke="currentColor" strokeOpacity={0.15} />
           <XAxis dataKey="x" tick={AXIS} tickLine={false} axisLine={false} name={xLabel} />
           <YAxis tick={AXIS} tickLine={false} axisLine={false} width={48} tickFormatter={(v: number) => compact.format(v)} name={yLabel} />
-          <Tooltip formatter={(v) => (typeof v === "number" ? v.toLocaleString() : v)} />
+          <Tooltip formatter={(v) => (typeof v === "number" ? v.toLocaleString(locale) : v)} />
           {series.length > 1 && <Legend iconType="circle" wrapperStyle={{ fontSize: 13 }} />}
           {series.map((s, i) => {
             const key = `s${i}`;

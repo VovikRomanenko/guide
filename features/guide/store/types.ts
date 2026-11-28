@@ -28,6 +28,8 @@ export type GuideState = {
 export type GuideActions = {
   loaded: (record: GuideRecord) => void;
   notFound: () => void;
+  /** A stream (re)starts: whatever partial article is on screen belongs to an older one. */
+  streamStarted: () => void;
   streamUpdate: (article: PartialArticle) => void;
   streamDone: (article: Article) => void;
   streamFailed: () => void;
