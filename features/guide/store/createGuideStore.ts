@@ -1,6 +1,8 @@
 import { createStore } from "zustand/vanilla";
 import type { Article } from "@/lib/schemas";
 import type { GuideState, GuideStore } from "./types";
+import { keepFinished } from "./keepFinished";
+import { followUpActions } from "./followUpActions";
 
 const initial: GuideState = {
   status: "loading",
@@ -12,6 +14,7 @@ const initial: GuideState = {
   images: {},
   imageErrors: {},
   attempt: 0,
+  followUp: null,
 };
 
 /** One store per open guide. All state changes of the screen go through these actions. */
@@ -24,19 +27,15 @@ export const createGuideStore = () =>
         // No article yet → any saved pictures belong to an abandoned, half-written one (the person left
         // mid-stream). The new article has different blocks at the same ids, so they are not shown.
         if (!article) return set({ record, locale: record.locale, images: {}, article: null, status: "streaming" });
-        set({ record, locale: record.locale, images: record.images, article, status: "done" });
+        const followUp = record.followUp ? { ...record.followUp, status: "done" as const, attempt: 0 } : null;
+        set({ record, locale: record.locale, images: record.images, article, status: "done", followUp });
       },
       notFound: () => set({ status: "notFound" }),
       streamStarted: () => set({ article: null }),
-      // useObject re-parses the whole stream on every chunk → every block is a new object.
-      // Blocks before the last one are finished, so keep their old references: BlockFrame selectors
-      // then return the same value and finished blocks don't re-render while the stream continues.
       streamUpdate: (next) =>
-        set((s) => {
-          const prev = s.article?.blocks ?? [];
-          const blocks = next.blocks?.map((b, i) => (i < prev.length - 1 ? (prev[i] ?? b) : b));
-          return { article: blocks ? { ...next, blocks } : next };
-        }),
+        set((s) => ({
+          article: next.blocks ? { ...next, blocks: keepFinished(s.article?.blocks, next.blocks) } : next,
+        })),
       // The finished language joins the record, so switching back to it needs no request.
       streamDone: (article) =>
         set((s) => ({
@@ -70,6 +69,7 @@ export const createGuideStore = () =>
       imageReady: (blockId, src) => set((s) => ({ images: { ...s.images, [blockId]: src } })),
       imageFailed: (blockId) => set((s) => ({ imageErrors: { ...s.imageErrors, [blockId]: true } })),
       feedbackGiven: (feedback) => set((s) => (s.record ? { record: { ...s.record, feedback } } : {})),
+      ...followUpActions(set),
     },
   }));
 

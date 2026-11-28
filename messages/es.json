@@ -5,7 +5,8 @@
   },
   "common": {
     "language": "Idioma",
-    "back": "Atrás"
+    "back": "Atrás",
+    "close": "Cerrar"
   },
   "home": {
     "title": "¿Qué quieres aprender?",
@@ -64,5 +65,23 @@
     "send": "Enviar",
     "thanksTitle": "¡Gracias por tu opinión!",
     "thanksText": "Nos ayuda mucho a mejorar las guías."
+  },
+  "followUp": {
+    "button": "¿Te queda alguna duda?",
+    "title": "Pregunta sobre esta guía",
+    "hint": "Te responderé justo debajo de la guía, para tu situación. Una pregunta por guía.",
+    "placeholder": "p. ej. ¿Y si una tuerca no se afloja?",
+    "send": "Preguntar",
+    "cancel": "Cancelar",
+    "yourQuestion": "Tu pregunta",
+    "writing": "Escribiendo la respuesta…",
+    "error": "La respuesta se cortó a medias.",
+    "retry": "Reintentar",
+    "offTopic": {
+      "title": "Eso es otro tema",
+      "text": "Esta guía trata de «{guide}». Tu pregunta merece su propia guía, ¿la escribimos?",
+      "newGuide": "Escribir una guía nueva",
+      "askOther": "Preguntar otra cosa"
+    }
   }
 }

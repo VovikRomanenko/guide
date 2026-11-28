@@ -1,6 +1,14 @@
-import type { Article, BlockType, Feedback } from "@/lib/schemas";
+import type { Article, Block, BlockType, Feedback } from "@/lib/schemas";
 import type { Answer } from "@/lib/types";
 import type { Locale } from "@/i18n/config";
+
+/** The one question asked under the finished guide, with its answer. */
+export type FollowUp = {
+  question: string;
+  /** Written in the language that was on screen; not translated when the guide is. */
+  locale: Locale;
+  blocks: Block[];
+};
 
 export type GuideRecord = {
   id: string;
@@ -16,5 +24,7 @@ export type GuideRecord = {
   images: Record<string, string>;
   /** One per guide, whatever language it was read in. Absent until given. */
   feedback?: Feedback;
+  /** Saved once the answer is complete; absent until then. At most one per guide. */
+  followUp?: FollowUp;
   createdAt: number;
 };

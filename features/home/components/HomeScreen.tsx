@@ -6,7 +6,8 @@ import { LocaleSwitcher } from "@/components/ui/locale/LocaleSwitcher";
 import { AskBox } from "./AskBox";
 import { RecentGuides } from "./RecentGuides";
 
-export function HomeScreen() {
+/** `draft`: text the input starts with. */
+export function HomeScreen({ draft = "" }: { draft?: string }) {
   const t = useTranslations("home");
 
   return (
@@ -22,7 +23,7 @@ export function HomeScreen() {
           <p className="text-muted">{t("subtitle")}</p>
         </div>
 
-        <AskBox />
+        <AskBox initial={draft} />
       </section>
 
       <RecentGuides />

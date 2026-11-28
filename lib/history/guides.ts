@@ -1,7 +1,7 @@
 import type { Article, Feedback } from "@/lib/schemas";
 import type { Locale } from "@/i18n/config";
 import { db } from "./db";
-import type { GuideRecord } from "./types";
+import type { FollowUp, GuideRecord } from "./types";
 
 /** How many guides we keep. Older ones are deleted automatically. */
 export const HISTORY_LIMIT = 5;
@@ -44,6 +44,10 @@ export async function saveImage(id: string, blockId: string, src: string) {
 
 export async function saveFeedback(id: string, feedback: Feedback) {
   await update(id, (g) => ({ ...g, feedback }));
+}
+
+export async function saveFollowUp(id: string, followUp: FollowUp) {
+  await update(id, (g) => ({ ...g, followUp }));
 }
 
 /** Before a rewrite: pictures belong to the old blocks. */

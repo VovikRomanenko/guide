@@ -23,6 +23,15 @@ describe("AskForm", () => {
     expect(onSubmit).toHaveBeenCalledExactlyOnceWith("change a tire");
   });
 
+  it("pre-filled text: the caret starts after it, so typing continues it", async () => {
+    const { user, input } = setup("How does a mortgage work");
+    expect(input).toHaveFocus();
+    expect((input as HTMLTextAreaElement).selectionStart).toBe("How does a mortgage work".length);
+
+    await user.keyboard("?");
+    expect(input).toHaveValue("How does a mortgage work?");
+  });
+
   it("Shift+Enter adds a line instead of sending", async () => {
     const { onSubmit, user, input } = setup();
     await user.type(input, "line one{Shift>}{Enter}{/Shift}line two");

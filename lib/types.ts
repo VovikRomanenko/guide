@@ -17,6 +17,15 @@ export type ArticleRequest = {
   blocks: BlockType[];
 };
 
+/** Body of POST /api/follow-up: the guide as the person sees it, plus their question. */
+export type FollowUpRequest = ArticleRequest & {
+  /** The article on screen — the answer builds on it instead of repeating it. */
+  article: Article;
+  question: string;
+  /** Language on screen: the answer is written in it. */
+  locale: Locale;
+};
+
 /** Body of POST /api/translate. */
 export type TranslateRequest = {
   article: Article;

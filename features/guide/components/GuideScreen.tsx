@@ -11,6 +11,7 @@ import { useArticleStream } from "../hooks/useArticleStream";
 import { useTranslationStream } from "../hooks/useTranslationStream";
 import { useIllustrations } from "../hooks/useIllustrations";
 import { usePreloadBlocks } from "../hooks/usePreloadBlocks";
+import { useFollowUpStream } from "../hooks/useFollowUpStream";
 import { GuideView } from "./GuideView";
 import { GuideLocaleSwitcher } from "./locale/GuideLocaleSwitcher";
 
@@ -33,6 +34,7 @@ function GuideSync({ id }: { id: string }) {
   useTranslationStream();
   useIllustrations();
   usePreloadBlocks();
+  useFollowUpStream();
   return null;
 }
 

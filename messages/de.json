@@ -5,7 +5,8 @@
   },
   "common": {
     "language": "Sprache",
-    "back": "Zurück"
+    "back": "Zurück",
+    "close": "Schließen"
   },
   "home": {
     "title": "Was möchtest du lernen?",
@@ -64,5 +65,23 @@
     "send": "Senden",
     "thanksTitle": "Danke für dein Feedback!",
     "thanksText": "Es hilft uns sehr, die Anleitungen besser zu machen."
+  },
+  "followUp": {
+    "button": "Noch eine Frage?",
+    "title": "Frag zu dieser Anleitung",
+    "hint": "Ich antworte direkt unter der Anleitung, passend zu deiner Situation. Eine Frage pro Anleitung.",
+    "placeholder": "z. B. Was, wenn sich eine Mutter nicht löst?",
+    "send": "Fragen",
+    "cancel": "Abbrechen",
+    "yourQuestion": "Deine Frage",
+    "writing": "Antwort wird geschrieben…",
+    "error": "Die Antwort ist mittendrin abgebrochen.",
+    "retry": "Erneut versuchen",
+    "offTopic": {
+      "title": "Das ist ein anderes Thema",
+      "text": "Diese Anleitung geht um „{guide}“. Deine Frage verdient eine eigene Anleitung – sollen wir eine schreiben?",
+      "newGuide": "Neue Anleitung schreiben",
+      "askOther": "Etwas anderes fragen"
+    }
   }
 }

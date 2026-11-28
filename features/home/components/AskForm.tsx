@@ -18,6 +18,14 @@ export function AskForm({
   const ref = useRef<HTMLTextAreaElement>(null);
   const canSubmit = value.trim().length > 2;
 
+  // Pre-filled text (an off-topic question sent from a guide): the caret goes after it, so typing continues it.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el?.value) return;
+    el.focus();
+    el.setSelectionRange(el.value.length, el.value.length);
+  }, []);
+
   // Grow with the text instead of scrolling inside a tiny box.
   useEffect(() => {
     const el = ref.current;

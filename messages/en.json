@@ -5,7 +5,8 @@
   },
   "common": {
     "language": "Language",
-    "back": "Back"
+    "back": "Back",
+    "close": "Close"
   },
   "home": {
     "title": "What do you want to learn?",
@@ -64,5 +65,23 @@
     "send": "Send",
     "thanksTitle": "Thanks for your feedback!",
     "thanksText": "It really helps us make the guides better."
+  },
+  "followUp": {
+    "button": "Still have a question?",
+    "title": "Ask about this guide",
+    "hint": "I’ll answer right under the guide, for your situation. One question per guide.",
+    "placeholder": "e.g. What if a nut won’t come loose?",
+    "send": "Ask",
+    "cancel": "Cancel",
+    "yourQuestion": "Your question",
+    "writing": "Writing the answer…",
+    "error": "The answer stopped halfway.",
+    "retry": "Try again",
+    "offTopic": {
+      "title": "That’s a different topic",
+      "text": "This guide is about “{guide}”. Your question deserves a guide of its own — shall we write one?",
+      "newGuide": "Write a new guide",
+      "askOther": "Ask something else"
+    }
   }
 }
