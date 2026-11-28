@@ -20,7 +20,7 @@ export function QuestionSteps({ questions, onDone, onExit }: { questions: Questi
 
   return (
     <>
-      <AppHeader onBack={() => flow.back() || onExit()} />
+      <AppHeader onBack={() => flow.back() || onExit()} language={null} />
 
       <div className="pt-4 sm:pt-8">
         <StepProgress index={flow.index} total={questions.length} />
@@ -35,7 +35,7 @@ export function QuestionSteps({ questions, onDone, onExit }: { questions: Questi
           animate="center"
           exit="exit"
           transition={{ duration: 0.22, ease: "easeOut" }}
-          className="pt-4"
+          className="pt-4 sm:pt-8"
         >
           <QuestionCard question={flow.question} previous={flow.previous} onAnswer={flow.answer} onSkip={flow.skip} />
         </m.div>

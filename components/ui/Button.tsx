@@ -1,9 +1,10 @@
 import type { ButtonHTMLAttributes } from "react";
 
-type Variant = "primary" | "ghost";
+type Variant = "primary" | "accent" | "ghost";
 
 const STYLES: Record<Variant, string> = {
   primary: "bg-ink text-paper hover:opacity-90 disabled:opacity-40",
+  accent: "bg-accent font-semibold text-white hover:opacity-90 disabled:bg-idle disabled:text-idle-ink",
   ghost: "text-muted hover:text-ink",
 };
 

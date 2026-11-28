@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { useIsPresent } from "motion/react";
 import type { Question } from "@/lib/schemas";
 import { Button } from "@/components/ui/Button";
+import { ArrowRight } from "@/components/ui/icons/ArrowRight";
+import { Check } from "@/components/ui/icons/Check";
 import { OptionButton } from "./OptionButton";
 import { OtherInput } from "./OtherInput";
 
@@ -54,34 +56,58 @@ export function QuestionCard({
   const toggle = (option: string) =>
     setPicked((p) => (p.includes(option) ? p.filter((x) => x !== option) : [...p, option]));
 
-  const submitOther = (text: string) => onAnswer(question.multi ? [...picked, text].join(SEP) : text);
+  const [otherOpen, setOtherOpen] = useState(Boolean(init.other));
+  const [other, setOther] = useState(init.other);
+  const text = other.trim();
+
+  // Multi: the picks plus the free text. Single: only the free text (tapping an option answers on its own).
+  const parts = question.multi ? [...picked, ...(text ? [text] : [])] : text ? [text] : [];
+  const submit = () => {
+    if (parts.length) onAnswer(parts.join(SEP));
+  };
+
+  // A field to fill in → "Done"; a multi-select without one → "Continue".
+  const showSubmit = question.multi || otherOpen;
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="space-y-2">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-4xl">{question.text}</h1>
-        {(question.hint || question.multi) && <p className="text-muted">{question.hint ?? t("pickAll")}</p>}
+      <div className="space-y-3">
+        <h1 className="text-[32px] font-bold leading-[1.15] tracking-tight text-balance sm:text-4xl">{question.text}</h1>
+        {(question.hint || question.multi) && <p className="text-[15px] leading-relaxed text-muted">{question.hint ?? t("pickAll")}</p>}
       </div>
 
-      <div className="flex flex-col gap-2.5" role={question.multi ? "group" : "radiogroup"}>
+      <div className="flex flex-col gap-3" role={question.multi ? "group" : "radiogroup"}>
         {question.options.map((o) => (
           <OptionButton key={o} label={o} multi={question.multi} selected={picked.includes(o)} onClick={() => (question.multi ? toggle(o) : pickOne(o))} />
         ))}
-        <div className="flex items-start gap-3">
-          <div className="flex-1">
-            <OtherInput initial={init.other} onSubmit={submitOther} />
-          </div>
-          <button type="button" onClick={onSkip} className="min-h-12 shrink-0 px-1 text-[15px] text-muted hover:text-ink">
-            {t("skip")} →
-          </button>
-        </div>
+        <OtherInput
+          open={otherOpen}
+          value={other}
+          multi={question.multi}
+          onOpen={() => setOtherOpen(true)}
+          onChange={setOther}
+          onSubmit={submit}
+        />
       </div>
 
-      {question.multi && (
-        <Button disabled={!picked.length} onClick={() => onAnswer(picked.join(SEP))} className="self-start">
-          {t("continue")} →
+      <div className="flex flex-col items-center gap-3">
+        {showSubmit && (
+          <Button variant="accent" disabled={!parts.length} onClick={submit} className="w-full">
+            {otherOpen ? (
+              <>
+                {t("done")} <Check />
+              </>
+            ) : (
+              <>
+                {t("continue")} <ArrowRight />
+              </>
+            )}
+          </Button>
+        )}
+        <Button variant="ghost" onClick={onSkip}>
+          {t("skip")} <ArrowRight />
         </Button>
-      )}
+      </div>
     </div>
   );
 }

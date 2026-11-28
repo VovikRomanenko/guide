@@ -24,7 +24,7 @@
     "skip": "Skip",
     "other": "Something else…",
     "otherPlaceholder": "Type your answer",
-    "otherSubmit": "OK",
+    "done": "Done",
     "continue": "Continue",
     "pickAll": "Pick all that apply",
     "step": "{current} of {total}",

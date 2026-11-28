@@ -1,4 +1,6 @@
-/** A big tap target. Multi-select shows a square box, single-select a circle. */
+import { Check } from "@/components/ui/icons/Check";
+
+/** A big tap target on a white card. Multi-select shows a square box, single-select a circle. */
 export function OptionButton({
   label,
   selected,
@@ -16,19 +18,26 @@ export function OptionButton({
       role={multi ? "checkbox" : "radio"}
       aria-checked={selected}
       onClick={onClick}
-      className={`flex min-h-14 w-full items-center gap-3 rounded-2xl border px-4 py-3 text-left text-[16px] transition active:scale-[0.99] ${
-        selected ? "border-ink bg-ink text-paper" : "border-line bg-card hover:bg-paper"
+      className={`flex min-h-16 w-full items-center gap-3.5 rounded-[20px] border-[1.5px] bg-card px-5 py-3.5 text-left text-[16px] transition active:scale-[0.99] ${
+        selected ? "border-accent" : "border-transparent hover:border-line"
       }`}
     >
-      <span
-        aria-hidden
-        className={`flex size-5 shrink-0 items-center justify-center border text-[11px] ${multi ? "rounded-md" : "rounded-full"} ${
-          selected ? "border-paper bg-paper text-ink" : "border-line"
-        }`}
-      >
-        {selected && "✓"}
-      </span>
+      <Marker multi={multi} selected={selected} />
       <span className="flex-1">{label}</span>
     </button>
+  );
+}
+
+/** The circle / box in front of an option; also used by "Something else…". */
+export function Marker({ multi = false, selected = false }: { multi?: boolean; selected?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`flex size-6 shrink-0 items-center justify-center border-[1.5px] transition-colors ${multi ? "rounded-lg" : "rounded-full"} ${
+        selected ? "border-accent bg-accent text-white" : "border-line"
+      }`}
+    >
+      {selected && (multi ? <Check width={14} height={14} /> : <span className="size-2 rounded-full bg-white" />)}
+    </span>
   );
 }

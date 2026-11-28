@@ -95,6 +95,17 @@ describe("QuestionCard", () => {
     expect(onAnswer).toHaveBeenCalledExactlyOnceWith("Pickup truck");
   });
 
+  it("free text: Done appears with the field, is off while it's empty, then sends the text", async () => {
+    const { onAnswer, user } = setup(single);
+    expect(screen.queryByRole("button", { name: /Done/ })).toBeNull();
+    await user.click(screen.getByRole("button", { name: /Something else/ }));
+    const done = screen.getByRole("button", { name: /Done/ });
+    expect(done).toBeDisabled();
+    await user.type(screen.getByPlaceholderText("Type your answer"), "Pickup truck");
+    await user.click(done);
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith("Pickup truck");
+  });
+
   it("free text on a multiple-choice question is added to the picks", async () => {
     const { onAnswer, user } = setup(multi);
     await user.click(screen.getByRole("checkbox", { name: "Jack" }));

@@ -24,7 +24,7 @@
     "skip": "Omitir",
     "other": "Otra cosa…",
     "otherPlaceholder": "Escribe tu respuesta",
-    "otherSubmit": "OK",
+    "done": "Listo",
     "continue": "Continuar",
     "pickAll": "Elige todo lo que corresponda",
     "step": "{current} de {total}",

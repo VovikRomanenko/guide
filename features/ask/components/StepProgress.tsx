@@ -13,12 +13,12 @@ export function StepProgress({ index, total }: { index: number; total: number })
       aria-valuemin={1}
       aria-valuemax={total}
       aria-label={t("step", { current: index + 1, total })}
-      className="flex gap-1"
+      className="flex gap-1.5"
     >
       {Array.from({ length: total }, (_, i) => (
         <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-line">
           <span
-            className="block h-full rounded-full bg-ink transition-[width] duration-300 ease-out"
+            className="block h-full rounded-full bg-accent transition-[width] duration-300 ease-out"
             style={{ width: i <= index ? "100%" : "0%" }}
           />
         </span>

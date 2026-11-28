@@ -15,7 +15,7 @@
     "placeholder": "напр. замінити пробите колесо на авто",
     "submit": "Далі",
     "truncated": "Скорочено до {max} символів",
-    "recent": "Ваші гайди",
+    "recent": "Твої гайди",
     "unfinished": "не дописано"
   },
   "ask": {
@@ -24,7 +24,7 @@
     "skip": "Пропустити",
     "other": "Інше…",
     "otherPlaceholder": "Напиши свою відповідь",
-    "otherSubmit": "OK",
+    "done": "Готово",
     "continue": "Далі",
     "pickAll": "Обери все, що підходить",
     "step": "{current} з {total}",

@@ -69,7 +69,7 @@ function AskFlow({ request, questions, onExit }: Props & { onExit: () => void })
   if (failed) {
     return (
       <>
-        <AppHeader onBack={onExit} />
+        <AppHeader onBack={onExit} language={null} />
         <div className="pt-6 sm:pt-12">
           <SaveError onRetry={() => write(failed)} />
         </div>
@@ -92,7 +92,7 @@ function AskFlow({ request, questions, onExit }: Props & { onExit: () => void })
 function Waiting({ onExit }: { onExit: () => void }) {
   return (
     <>
-      <AppHeader onBack={onExit} />
+      <AppHeader onBack={onExit} language={null} />
       <div className="pt-6 sm:pt-12">
         <QuestionsLoading />
       </div>

@@ -9,13 +9,14 @@ export function QuestionsLoading() {
 
   return (
     <div className="flex flex-col gap-6" aria-busy>
-      <div className="space-y-2">
-        <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-muted sm:text-4xl">{t("loading")}</h1>
-        <p className="text-muted">{t("loadingHint")}</p>
+      <div className="space-y-3">
+        <h1 className="text-[32px] font-bold leading-[1.15] tracking-tight text-balance text-muted sm:text-4xl">{t("loading")}</h1>
+        <p className="text-[15px] leading-relaxed text-muted">{t("loadingHint")}</p>
       </div>
-      <div className="flex flex-col gap-2.5">
-        {[0, 1, 2].map((i) => (
-          <Skeleton key={i} className="h-14 rounded-2xl" />
+      {/* Same size as the option cards: three options + "Something else…". */}
+      <div className="flex flex-col gap-3">
+        {[0, 1, 2, 3].map((i) => (
+          <Skeleton key={i} className="h-16 rounded-[20px]" />
         ))}
       </div>
     </div>
