@@ -19,7 +19,7 @@ export function TranslateDialog({ locale, onConfirm, onCancel }: { locale: Local
         <Button variant="ghost" onClick={onCancel}>
           {t("cancel")}
         </Button>
-        <Button autoFocus onClick={onConfirm}>
+        <Button variant="accent" autoFocus onClick={onConfirm}>
           {t("confirm")}
         </Button>
       </div>

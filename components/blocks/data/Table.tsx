@@ -16,7 +16,7 @@ export function Table({ block }: BlockProps<"table">) {
             <tr>
               {columns.map((c, i) => (
                 <th key={i} className={`border-b-2 border-ink/80 px-3 py-2 font-semibold ${i === 0 ? STICKY : ""}`}>
-                  {c}
+                  {i === 0 ? <div className={CAP}>{c}</div> : c}
                 </th>
               ))}
             </tr>
@@ -26,7 +26,7 @@ export function Table({ block }: BlockProps<"table">) {
               <tr key={r} className="border-b border-line">
                 {row.map((cell, i) => (
                   <td key={i} className={`px-3 py-2.5 align-top ${i === 0 ? `${STICKY} font-medium` : "text-ink/85"}`}>
-                    {cell}
+                    {i === 0 ? <div className={CAP}>{cell}</div> : cell}
                   </td>
                 ))}
               </tr>
@@ -38,5 +38,11 @@ export function Table({ block }: BlockProps<"table">) {
   );
 }
 
-/** On phones the pinned label column is 45% of the screen wide and wraps, so the values stay visible. */
-const STICKY = "sticky left-0 bg-paper w-[45vw] sm:w-auto";
+const STICKY = "sticky left-0 bg-paper";
+
+/**
+ * On phones the pinned label column is at most 45% of the screen wide and wraps past that,
+ * so the values stay visible; short labels keep their own width. The cap sits on an inner div
+ * because browsers ignore max-width on table cells.
+ */
+const CAP = "max-w-[45vw] sm:max-w-none";

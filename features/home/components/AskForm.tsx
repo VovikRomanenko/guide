@@ -74,7 +74,7 @@ export function AskForm({
         aria-describedby="ask-length"
         onKeyDown={onKeyDown}
         placeholder={t("placeholder")}
-        className="block max-h-60 w-full resize-none bg-transparent px-2 py-1 text-lg leading-snug outline-none placeholder:text-muted"
+        className="block max-h-60 w-full resize-none bg-transparent px-2 py-1 text-lg leading-snug outline-none placeholder:text-muted max-sm:text-base"
       />
       <div className="mt-3 flex items-center justify-between pl-2">
         <span id="ask-length" aria-live="polite" className={`text-xs ${full ? "text-danger" : "text-muted"}`}>
