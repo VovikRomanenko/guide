@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { AppHeader } from "@/components/ui/AppHeader";
 import { ContentLocale } from "@/components/ui/locale/ContentLocale";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { GuideStoreProvider, useGuide } from "../store/GuideStoreProvider";
 import { selectLocale } from "../store/selectors";
 import { useGuideRecord } from "../hooks/useGuideRecord";
@@ -40,6 +41,7 @@ function GuideSync({ id }: { id: string }) {
 
 function GuideLayout() {
   const router = useRouter();
+  const t = useTranslations("guide");
   // Until the record is loaded — the UI language; then the guide's own.
   const uiLocale = useLocale();
   const locale = useGuide(selectLocale) ?? uiLocale;
@@ -49,6 +51,7 @@ function GuideLayout() {
       <ContentLocale locale={locale}>
         <AppHeader onBack={() => router.push("/")} language={<GuideLocaleSwitcher />} />
         <GuideView />
+        <ScrollToTop label={t("scrollTop")} />
       </ContentLocale>
     </main>
   );
