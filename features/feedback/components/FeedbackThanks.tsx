@@ -18,7 +18,7 @@ export function FeedbackThanks({ titleId }: { titleId: string }) {
       <span aria-hidden className="text-4xl">
         🙏
       </span>
-      <h2 id={titleId} className="font-serif text-xl">
+      <h2 id={titleId} className="text-xl font-semibold">
         {t("thanksTitle")}
       </h2>
       <p className="text-[15px] leading-relaxed text-muted">{t("thanksText")}</p>

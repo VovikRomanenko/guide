@@ -3,15 +3,20 @@
 /* ---------- Tokens ---------- */
 /* The only theme. lib/theme.ts mirrors the colors that charts and diagrams need as real values. */
 :root {
-  --paper: #fbf7f0;
+  --paper: #f7f5ff;
   --card: #ffffff;
-  --ink: #1f1b16;
-  --muted: #6b6257;
-  --line: #e8dfd2;
-  --accent: #c2410c;
-  --accent-soft: #fbe6d8;
-  --danger: #b91c1c;
-  --danger-soft: #fde8e8;
+  --ink: #1f1147;
+  --muted: #6e6790;
+  --line: #e7e2f7;
+  --accent: #4939e8;
+  --accent-soft: #ece9fe;
+  /* A control that can't be used yet (the empty input's button). */
+  --idle: #e8e5f3;
+  --idle-ink: #77718e;
+  /* Quiet line icons (a guide's page icon). */
+  --icon: #8983ae;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
 }
 
 @theme inline {
@@ -22,10 +27,12 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-idle: var(--idle);
+  --color-idle-ink: var(--idle-ink);
+  --color-icon: var(--icon);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-literata);
 }
 
 /* ---------- Base ---------- */

@@ -10,7 +10,7 @@ export function QuestionsLoading() {
   return (
     <div className="flex flex-col gap-6" aria-busy>
       <div className="space-y-2">
-        <h1 className="font-serif text-[28px] leading-tight tracking-tight text-muted sm:text-4xl">{t("loading")}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-tight text-muted sm:text-4xl">{t("loading")}</h1>
         <p className="text-muted">{t("loadingHint")}</p>
       </div>
       <div className="flex flex-col gap-2.5">

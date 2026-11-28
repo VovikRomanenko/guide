@@ -9,17 +9,12 @@
     "close": "Schließen"
   },
   "home": {
-    "title": "Was möchtest du lernen?",
-    "subtitle": "Sag es in deinen eigenen Worten. Ich stelle ein paar kurze Fragen und schreibe dann eine Anleitung für genau deine Situation.",
+    "title": "Was möchtest du heute lernen?",
+    "subtitle": "Erzähl uns, was dich interessiert, und wir erstellen eine Anleitung nur für dich.",
     "inputLabel": "Was möchtest du lernen?",
     "placeholder": "z. B. einen platten Reifen an meinem Auto wechseln",
-    "submit": "Weiter →",
-    "try": "Probier:",
-    "examples": {
-      "tire": "einen Reifen wechseln",
-      "mortgage": "verstehen, wie eine Hypothek funktioniert",
-      "sourdough": "mein erstes Sauerteigbrot backen"
-    },
+    "submit": "Weiter",
+    "truncated": "Auf {max} Zeichen gekürzt",
     "recent": "Deine Anleitungen",
     "unfinished": "nicht fertig"
   },

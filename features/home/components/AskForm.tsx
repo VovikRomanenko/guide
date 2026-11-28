@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/Button";
+import { ArrowRight } from "@/components/ui/icons/ArrowRight";
 import { MAX_REQUEST_LENGTH as MAX } from "@/lib/limits";
 
 export function AskForm({
@@ -17,6 +17,9 @@ export function AskForm({
   const t = useTranslations("home");
   const ref = useRef<HTMLTextAreaElement>(null);
   const canSubmit = value.trim().length > 2;
+  // The field drops whatever doesn't fit (maxLength); say so, or a pasted text loses its end unnoticed.
+  const [cut, setCut] = useState(false);
+  const full = value.length >= MAX;
 
   // Pre-filled text (an off-topic question sent from a guide): the caret goes after it, so typing continues it.
   useEffect(() => {
@@ -39,13 +42,24 @@ export function AskForm({
     if (canSubmit) onSubmit(value.trim());
   };
 
+  const onPaste = (e: ClipboardEvent<HTMLTextAreaElement>) => {
+    const el = e.currentTarget;
+    const room = MAX - (el.value.length - (el.selectionEnd - el.selectionStart));
+    if (e.clipboardData.getData("text").length > room) setCut(true);
+  };
+
+  const change = (next: string) => {
+    if (next.length < MAX) setCut(false);
+    onChange(next);
+  };
+
   // Enter sends, Shift+Enter adds a line (on phones the keyboard's "Go" sends).
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === "Enter" && !e.shiftKey) submit(e);
   };
 
   return (
-    <form onSubmit={submit} className="rounded-3xl border border-line bg-card p-2 shadow-sm focus-within:border-ink/40">
+    <form onSubmit={submit} className="rounded-3xl border border-transparent bg-card p-4 shadow-[0_8px_30px_rgb(73_57_232/0.07)] transition-colors focus-within:border-accent/30">
       <label htmlFor="ask" className="sr-only">{t("inputLabel")}</label>
       <textarea
         id="ask"
@@ -55,16 +69,27 @@ export function AskForm({
         maxLength={MAX}
         enterKeyHint="go"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => change(e.target.value)}
+        onPaste={onPaste}
+        aria-describedby="ask-length"
         onKeyDown={onKeyDown}
         placeholder={t("placeholder")}
-        className="block max-h-60 w-full resize-none bg-transparent px-3 py-2 font-serif text-lg leading-snug outline-none placeholder:text-muted/70"
+        className="block max-h-60 w-full resize-none bg-transparent px-2 py-1 text-lg leading-snug outline-none placeholder:text-muted"
       />
-      <div className="flex items-center justify-between pl-3">
-        <span className="text-xs text-muted">{value.length > MAX * 0.8 ? `${value.length}/${MAX}` : ""}</span>
-        <Button type="submit" disabled={!canSubmit}>
+      <div className="mt-3 flex items-center justify-between pl-2">
+        <span id="ask-length" aria-live="polite" className={`text-xs ${full ? "text-danger" : "text-muted"}`}>
+          {cut ? `${t("truncated", { max: MAX })} · ` : ""}
+          {value.length > MAX * 0.8 ? `${value.length}/${MAX}` : ""}
+        </span>
+        {/* Grey until there's enough to send, then the accent. */}
+        <button
+          type="submit"
+          disabled={!canSubmit}
+          className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-full bg-accent px-6 text-[15px] font-semibold text-white transition-colors duration-200 active:scale-[0.98] disabled:bg-idle disabled:text-idle-ink disabled:active:scale-100"
+        >
           {t("submit")}
-        </Button>
+          <ArrowRight />
+        </button>
       </div>
     </form>
   );

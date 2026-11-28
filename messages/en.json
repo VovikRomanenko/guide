@@ -9,17 +9,12 @@
     "close": "Close"
   },
   "home": {
-    "title": "What do you want to learn?",
-    "subtitle": "Say it in your own words. I'll ask a couple of quick questions, then write a guide for your exact situation.",
+    "title": "What would you like to learn today?",
+    "subtitle": "Tell us what you're curious about, and we'll create a guide just for you.",
     "inputLabel": "What do you want to learn?",
     "placeholder": "e.g. replace a flat tire on my car",
-    "submit": "Continue →",
-    "try": "Try:",
-    "examples": {
-      "tire": "replace a tire",
-      "mortgage": "understand how a mortgage works",
-      "sourdough": "bake my first sourdough"
-    },
+    "submit": "Continue",
+    "truncated": "Shortened to {max} characters",
     "recent": "Your guides",
     "unfinished": "not finished"
   },

@@ -3,9 +3,8 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AskForm } from "./AskForm";
-import { ExampleChips } from "./ExampleChips";
 
-/** The input with its examples. Owns the typed text, so typing re-renders only this part of the page. */
+/** The input. Owns the typed text, so typing re-renders only this part of the page. */
 export function AskBox({ initial = "" }: { initial?: string }) {
   const router = useRouter();
   const [value, setValue] = useState(initial);
@@ -17,10 +16,5 @@ export function AskBox({ initial = "" }: { initial?: string }) {
 
   const start = (request: string) => router.push(`/ask?q=${encodeURIComponent(request)}`);
 
-  return (
-    <>
-      <AskForm value={value} onChange={setValue} onSubmit={start} />
-      <ExampleChips onPick={setValue} />
-    </>
-  );
+  return <AskForm value={value} onChange={setValue} onSubmit={start} />;
 }

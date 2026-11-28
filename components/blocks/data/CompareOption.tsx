@@ -7,7 +7,7 @@ type Option = DeepPartial<BlockOf<"compare">["options"][number]>;
 export function CompareOption({ option }: { option: Option }) {
   return (
     <section className="flex flex-col rounded-2xl border border-line bg-card p-4">
-      <h4 className="font-serif text-lg font-semibold leading-snug">{option.name}</h4>
+      <h4 className="text-lg font-semibold leading-snug">{option.name}</h4>
       {option.verdict && <p className="mt-1 text-sm text-accent">{option.verdict}</p>}
       <ul className="mt-3 space-y-1.5 text-[0.95rem] leading-snug">
         {listOf(option.pros).map((t, i) => (

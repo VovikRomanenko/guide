@@ -4,8 +4,8 @@
  */
 export const COLORS = {
   card: "#ffffff",
-  ink: "#1f1b16",
-  muted: "#6b6257",
-  line: "#e8dfd2",
-  accent: "#c2410c",
+  ink: "#1f1147",
+  muted: "#6e6790",
+  line: "#e7e2f7",
+  accent: "#4939e8",
 } as const;

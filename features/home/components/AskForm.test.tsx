@@ -59,4 +59,23 @@ describe("AskForm", () => {
     setup("change a tire");
     expect(screen.queryByText(/\/500/)).not.toBeInTheDocument();
   });
+
+  it("a paste that doesn't fit says it was shortened, and the counter turns red", async () => {
+    const { user, input } = setup();
+    await user.click(input);
+    await user.paste("x".repeat(600));
+    expect(input).toHaveValue("x".repeat(500));
+    expect(screen.getByText(/Shortened to 500 characters/)).toBeInTheDocument();
+    expect(screen.getByText(/500\/500/)).toHaveClass("text-danger");
+
+    await user.keyboard("{Backspace}");
+    expect(screen.queryByText(/Shortened/)).not.toBeInTheDocument();
+  });
+
+  it("a paste that fits says nothing", async () => {
+    const { user, input } = setup();
+    await user.click(input);
+    await user.paste("change a tire");
+    expect(screen.queryByText(/Shortened/)).not.toBeInTheDocument();
+  });
 });

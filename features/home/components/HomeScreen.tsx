@@ -17,16 +17,17 @@ export function HomeScreen({ draft = "" }: { draft?: string }) {
         <LocaleSwitcher />
       </header>
 
-      <section className="flex flex-1 flex-col justify-center gap-6 py-10 sm:py-16">
-        <div className="space-y-3">
-          <h1 className="font-serif text-4xl leading-[1.1] tracking-tight sm:text-5xl">{t("title")}</h1>
-          <p className="text-muted">{t("subtitle")}</p>
+      {/* Phone: the title in the middle of the free space, the input and saved guides at the bottom, within thumb reach.
+          Wider screens: it all stays together in the middle. */}
+      <section className="flex flex-1 flex-col gap-6 pb-4 pt-10 sm:justify-center sm:py-16">
+        <div className="flex flex-1 flex-col justify-center space-y-3 text-center sm:flex-none">
+          <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl">{t("title")}</h1>
+          <p className="text-muted text-balance">{t("subtitle")}</p>
         </div>
 
         <AskBox initial={draft} />
+        <RecentGuides />
       </section>
-
-      <RecentGuides />
     </main>
   );
 }

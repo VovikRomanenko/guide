@@ -2,8 +2,8 @@ import ReactMarkdown, { type Components } from "react-markdown";
 
 /** Our reading typography for markdown — one place for every block that renders md. */
 const COMPONENTS: Components = {
-  h2: (p) => <h2 className="mb-3 mt-4 font-serif text-2xl font-semibold leading-snug tracking-tight" {...p} />,
-  h3: (p) => <h3 className="mb-2 mt-3 font-serif text-xl font-semibold leading-snug" {...p} />,
+  h2: (p) => <h2 className="mb-3 mt-4 text-2xl font-semibold leading-snug tracking-tight" {...p} />,
+  h3: (p) => <h3 className="mb-2 mt-3 text-xl font-semibold leading-snug" {...p} />,
   p: (p) => <p className="mb-4 last:mb-0" {...p} />,
   ul: (p) => <ul className="mb-4 list-disc space-y-1 pl-5 marker:text-accent last:mb-0" {...p} />,
   ol: (p) => <ol className="mb-4 list-decimal space-y-1 pl-5 marker:text-accent last:mb-0" {...p} />,

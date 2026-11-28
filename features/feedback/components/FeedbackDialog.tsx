@@ -23,7 +23,7 @@ export function FeedbackDialog({ onSubmit, onClose }: Props) {
         <FeedbackThanks titleId={TITLE_ID} />
       ) : (
         <div className="flex flex-col gap-5">
-          <h2 id={TITLE_ID} className="text-center font-serif text-xl">
+          <h2 id={TITLE_ID} className="text-center text-xl font-semibold">
             {t("title")}
           </h2>
           <StarRating value={step.name === "comment" ? step.rating : undefined} onRate={rate} />

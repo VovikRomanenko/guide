@@ -39,7 +39,7 @@ export function OffTopicCard() {
       className="flex flex-col gap-4 rounded-2xl border border-line bg-card p-5"
     >
       <div>
-        <p className="font-serif text-xl">{t("title")}</p>
+        <p className="text-xl font-semibold">{t("title")}</p>
         <p className="mt-1 text-[15px] leading-relaxed text-muted">{t("text", { guide })}</p>
       </div>
       <div className="flex flex-col gap-2 sm:flex-row">

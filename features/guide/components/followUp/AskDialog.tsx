@@ -22,7 +22,7 @@ export function AskDialog({ onAsk, onClose }: { onAsk: (question: string) => voi
   return (
     <Sheet labelledBy={TITLE_ID} onClose={onClose}>
       <form onSubmit={send} className="flex flex-col gap-3">
-        <h2 id={TITLE_ID} className="font-serif text-xl">
+        <h2 id={TITLE_ID} className="text-xl font-semibold">
           {t("title")}
         </h2>
         <p className="text-[15px] leading-relaxed text-muted">{t("hint")}</p>

@@ -11,7 +11,7 @@ export function TranslateDialog({ locale, onConfirm, onCancel }: { locale: Local
 
   return (
     <Sheet labelledBy="translate-title" onClose={onCancel}>
-      <h2 id="translate-title" className="font-serif text-xl">
+      <h2 id="translate-title" className="text-xl font-semibold">
         {t("title")}
       </h2>
       <p className="mt-2 text-[15px] leading-relaxed text-muted">{t("text", { language: LOCALE_LABELS[locale] })}</p>

@@ -14,3 +14,11 @@ export const MAX_QUESTION_LENGTH = 300;
 
 /** "What didn't you like?" under a low rating. */
 export const MAX_FEEDBACK_LENGTH = 1000;
+
+/**
+ * Server-side bounds for what the client sends back from the questions step. Looser than the fields:
+ * a multi-pick answer joins up to MAX_OPTIONS options plus the free text; the questions come from the model.
+ * They only stop forged bodies (a huge prompt billed to us), never a real flow.
+ */
+export const MAX_SENT_ANSWER_LENGTH = 1500;
+export const MAX_SENT_QUESTION_LENGTH = 500;

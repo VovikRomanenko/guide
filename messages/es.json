@@ -9,17 +9,12 @@
     "close": "Cerrar"
   },
   "home": {
-    "title": "¿Qué quieres aprender?",
-    "subtitle": "Dilo con tus propias palabras. Te haré un par de preguntas rápidas y luego escribiré una guía para tu situación exacta.",
+    "title": "¿Qué te apetece aprender hoy?",
+    "subtitle": "Cuéntanos qué te interesa y crearemos una guía solo para ti.",
     "inputLabel": "¿Qué quieres aprender?",
     "placeholder": "p. ej. cambiar una rueda pinchada de mi coche",
-    "submit": "Continuar →",
-    "try": "Prueba:",
-    "examples": {
-      "tire": "cambiar una rueda",
-      "mortgage": "entender cómo funciona una hipoteca",
-      "sourdough": "hornear mi primer pan de masa madre"
-    },
+    "submit": "Continuar",
+    "truncated": "Recortado a {max} caracteres",
     "recent": "Tus guías",
     "unfinished": "sin terminar"
   },

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import type { GuideRecord } from "@/lib/history/types";
 import { timeAgo } from "@/lib/format/timeAgo";
+import { DocumentIcon } from "@/components/ui/icons/DocumentIcon";
 
 /** Opens the saved guide; a finished one is read from IndexedDB without a new request. */
 export function RecentGuideItem({ guide }: { guide: GuideRecord }) {
@@ -16,18 +17,16 @@ export function RecentGuideItem({ guide }: { guide: GuideRecord }) {
     <li>
       <Link
         href={`/guide/${guide.id}`}
-        className="group flex min-h-14 items-center gap-3 py-3 transition hover:bg-line/30 sm:-mx-3 sm:rounded-xl sm:px-3"
+        className="flex min-h-16 items-center gap-5 py-4 transition hover:bg-line/30 sm:-mx-3 sm:rounded-xl sm:px-3"
       >
+        <DocumentIcon className="ml-1 shrink-0 text-icon" />
         <div className="min-w-0 flex-1">
-          <p className="truncate font-serif text-[1.05rem] leading-snug">{title}</p>
-          <p className="mt-0.5 text-sm text-muted">
+          <p className="truncate text-[17px] font-medium leading-snug">{title}</p>
+          <p className="mt-1 text-sm text-muted">
             {timeAgo(guide.createdAt, locale)}
             {!article && <span className="text-accent"> · {t("unfinished")}</span>}
           </p>
         </div>
-        <span aria-hidden className="text-muted transition group-hover:translate-x-0.5 group-hover:text-ink">
-          →
-        </span>
       </Link>
     </li>
   );

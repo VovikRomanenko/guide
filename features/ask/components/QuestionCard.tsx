@@ -59,7 +59,7 @@ export function QuestionCard({
   return (
     <div className="flex flex-col gap-6">
       <div className="space-y-2">
-        <h1 className="font-serif text-[28px] leading-tight tracking-tight sm:text-4xl">{question.text}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-tight sm:text-4xl">{question.text}</h1>
         {(question.hint || question.multi) && <p className="text-muted">{question.hint ?? t("pickAll")}</p>}
       </div>
 

@@ -13,7 +13,7 @@ export function ArticleTitle() {
   return (
     <div>
       {title ? (
-        <h1 className="font-serif text-[2.25rem] font-semibold leading-[1.1] tracking-tight sm:text-5xl">{title}</h1>
+        <h1 className="text-[2.25rem] font-bold leading-[1.1] tracking-tight sm:text-5xl">{title}</h1>
       ) : (
         <Skeleton className="h-10 w-3/4" />
       )}

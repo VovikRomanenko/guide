@@ -9,7 +9,9 @@ Rules:
 - If the topic can be physically risky, the FIRST question finds out their situation right now.
 - If the answer depends on the country (money, taxes, law, medicine, official documents) and the request
   doesn't say which, ask for it — options: the countries most likely for the language of the request.
-- If the request is already specific enough, return an empty questions array.
+- Never ask what the request already says (their car, country, level, budget, deadline…) — read it carefully first.
+- If the request is already detailed enough to write a good guide, return an empty questions array:
+  the guide is then written right away.
 - Every question has ${MIN_OPTIONS}-${MAX_OPTIONS} short tap-to-pick options. The UI always adds a free-text "Other".
 - Write in the same language as the request.
 

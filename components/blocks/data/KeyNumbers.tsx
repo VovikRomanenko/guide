@@ -10,7 +10,7 @@ export function KeyNumbers({ block }: BlockProps<"keyNumbers">) {
       {items.map((item, i) => (
         <div key={i} className="flex flex-col-reverse rounded-2xl border border-line bg-card p-4">
           <dt className="mt-1 text-sm leading-snug text-muted">{item.label}</dt>
-          <dd className="font-serif text-2xl font-semibold leading-tight tracking-tight text-accent sm:text-3xl">
+          <dd className="text-2xl font-semibold leading-tight tracking-tight text-accent sm:text-3xl">
             {item.value}
           </dd>
         </div>

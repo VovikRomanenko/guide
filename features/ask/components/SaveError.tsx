@@ -9,7 +9,7 @@ export function SaveError({ onRetry }: { onRetry: () => void }) {
 
   return (
     <div role="alert" className="flex flex-col items-start gap-4">
-      <p className="font-serif text-2xl">{t("saveError")}</p>
+      <p className="text-2xl font-semibold">{t("saveError")}</p>
       <Button onClick={onRetry}>{t("retry")}</Button>
     </div>
   );
