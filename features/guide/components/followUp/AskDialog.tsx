@@ -40,7 +40,7 @@ export function AskDialog({ onAsk, onClose }: { onAsk: (question: string) => voi
           <Button type="button" variant="ghost" onClick={onClose}>
             {t("cancel")}
           </Button>
-          <Button type="submit" disabled={!question}>
+          <Button type="submit" variant="accent" disabled={!question}>
             {t("send")}
           </Button>
         </div>

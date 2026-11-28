@@ -8,7 +8,7 @@ export function CheckItem({ text, checked, onToggle }: Props) {
         role="checkbox"
         aria-checked={checked}
         onClick={onToggle}
-        className="flex min-h-11 w-full items-center gap-3 rounded-lg px-1 text-left transition hover:bg-line/40"
+        className="flex min-h-9 w-full items-center gap-3 rounded-lg px-1 text-left transition hover:bg-line/40"
       >
         <span
           aria-hidden
@@ -18,7 +18,7 @@ export function CheckItem({ text, checked, onToggle }: Props) {
         >
           {checked && "✓"}
         </span>
-        <span className={checked ? "text-muted line-through" : undefined}>{text}</span>
+        <span className={`leading-[1.4] ${checked ? "text-muted line-through" : ""}`}>{text}</span>
       </button>
     </li>
   );

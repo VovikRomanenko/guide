@@ -30,7 +30,7 @@ export function FeedbackComment({ onSend }: { onSend: (comment: string) => void 
         placeholder={t("commentPlaceholder")}
         className="resize-none rounded-2xl border border-line bg-paper p-4 text-[16px] leading-relaxed outline-none placeholder:text-muted/70 focus:border-ink/40"
       />
-      <Button type="submit">{t("send")}</Button>
+      <Button type="submit" variant="accent">{t("send")}</Button>
     </form>
   );
 }

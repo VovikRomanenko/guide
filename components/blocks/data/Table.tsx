@@ -10,7 +10,7 @@ export function Table({ block }: BlockProps<"table">) {
   return (
     <figure>
       <BlockTitle>{block.caption}</BlockTitle>
-      <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <div className="-mx-4 overflow-x-auto pr-4 sm:mx-0 sm:pr-0">
         <table className="w-full min-w-max border-collapse text-left text-[0.95rem]">
           <thead>
             <tr>
@@ -38,4 +38,5 @@ export function Table({ block }: BlockProps<"table">) {
   );
 }
 
-const STICKY = "sticky left-0 bg-paper";
+/** On phones the pinned label column is 45% of the screen wide and wraps, so the values stay visible. */
+const STICKY = "sticky left-0 bg-paper w-[45vw] sm:w-auto";

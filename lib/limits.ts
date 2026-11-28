@@ -22,3 +22,7 @@ export const MAX_FEEDBACK_LENGTH = 1000;
  */
 export const MAX_SENT_ANSWER_LENGTH = 1500;
 export const MAX_SENT_QUESTION_LENGTH = 500;
+
+/** POST /api/image: the illustrator prompt and alt text of an image block, written by the model. */
+export const MAX_IMAGE_PROMPT_LENGTH = 2000;
+export const MAX_IMAGE_ALT_LENGTH = 300;

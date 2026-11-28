@@ -6,7 +6,7 @@ import { GuideIllustration } from "./GuideIllustration";
 
 const STEPS = ["situation", "steps"] as const;
 /** How long the first step "works" before the second one starts. */
-const FIRST_STEP_MS = 2000;
+const FIRST_STEP_MS = 1000;
 
 /**
  * Shown before the model sends anything. The steps are for show:

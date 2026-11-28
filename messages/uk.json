@@ -40,7 +40,7 @@
     "notFoundHint": "На цьому пристрої зберігаються лише {limit} останніх гайдів.",
     "newGuide": "Написати новий",
     "readingTime": "{minutes} хв читання",
-    "writtenForYou": "Написано для тебе",
+    "writtenForYou": "Твої відповіді враховано",
     "translating": "Перекладаю твій гайд…",
     "translate": {
       "title": "Перекласти гайд?",

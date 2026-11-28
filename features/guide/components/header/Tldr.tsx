@@ -8,5 +8,5 @@ export function Tldr() {
   const tldr = useGuide(selectTldr);
   if (!tldr) return null;
 
-  return <p className="border-l-4 border-accent pl-4 text-xl leading-relaxed sm:text-[1.375rem]">{tldr}</p>;
+  return <p className="border-l-4 border-accent pl-4 text-lg leading-relaxed sm:text-[1.375rem]">{tldr}</p>;
 }

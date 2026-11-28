@@ -7,7 +7,7 @@ import { isLocale } from "@/i18n/config";
 export const maxDuration = 300;
 
 export async function POST(req: Request) {
-  const body = await req.json();
+  const body = await req.json().catch(() => null);
   const article = ArticleSchema.safeParse(body?.article);
   const followUp = TranslatedFollowUpSchema.optional().safeParse(body?.followUp);
   if (!article.success || !followUp.success || !isLocale(body?.locale)) {

@@ -40,7 +40,7 @@
     "notFoundHint": "Auf diesem Gerät werden nur die letzten {limit} Anleitungen gespeichert.",
     "newGuide": "Neue schreiben",
     "readingTime": "{minutes} Min. Lesezeit",
-    "writtenForYou": "Für dich geschrieben",
+    "writtenForYou": "Deine Antworten wurden berücksichtigt",
     "translating": "Deine Anleitung wird übersetzt…",
     "translate": {
       "title": "Anleitung übersetzen?",

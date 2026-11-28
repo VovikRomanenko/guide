@@ -29,10 +29,13 @@ export function SafetyCard({ level }: { level: Level }) {
         <ol className="mt-3 space-y-2">
           {actions.map((action, i) => (
             <li key={i} className="flex gap-3 leading-snug">
-              <span className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${s.marker}`}>
-                {i + 1}
+              {/* The marker is centered on the first text line (1lh tall), so it lines up the same on every item. */}
+              <span className="flex h-[1lh] shrink-0 items-center">
+                <span className={`flex size-6 items-center justify-center rounded-full text-xs font-bold ${s.marker}`}>
+                  {i + 1}
+                </span>
               </span>
-              <span className="pt-0.5">{action}</span>
+              <span>{action}</span>
             </li>
           ))}
         </ol>

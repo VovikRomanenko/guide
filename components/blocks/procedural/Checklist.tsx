@@ -21,7 +21,7 @@ export function Checklist({ block }: BlockProps<"checklist">) {
   return (
     <div className="rounded-2xl border border-line bg-card p-4">
       <BlockTitle>{block.title}</BlockTitle>
-      <ul className="flex flex-col">
+      <ul className="flex flex-col gap-1">
         {items.map((text, i) => (
           <CheckItem key={i} text={text} checked={done.has(i)} onToggle={() => toggle(i)} />
         ))}

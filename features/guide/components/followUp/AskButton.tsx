@@ -21,7 +21,7 @@ export function AskButton() {
 
   return (
     <div className="flex justify-center">
-      <Button onClick={() => setOpen(true)}>💬 {t("button")}</Button>
+      <Button variant="accent" onClick={() => setOpen(true)}>💬 {t("button")}</Button>
       <AnimatePresence>{open && <AskDialog onAsk={send} onClose={close} />}</AnimatePresence>
     </div>
   );
